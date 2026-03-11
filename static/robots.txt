@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://understanding-software-engineering.vercel.app/sitemap.xml

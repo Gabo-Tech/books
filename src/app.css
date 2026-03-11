@@ -1,0 +1,84 @@
+@import '@unocss/reset/tailwind.css';
+
+:root {
+	color-scheme: dark;
+	--bg-primary: #040711;
+	--bg-secondary: #081024;
+	--text-primary: #eaf2ff;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	min-height: 100%;
+	background: radial-gradient(circle at 20% 10%, #0d1f44 0%, var(--bg-primary) 42%, #02030a 100%);
+	color: var(--text-primary);
+	font-family: Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+	overflow-x: clip;
+}
+
+body {
+	position: relative;
+}
+
+a {
+	color: inherit;
+}
+
+button,
+a {
+	touch-action: manipulation;
+}
+
+img,
+svg,
+canvas,
+video {
+	max-width: 100%;
+	height: auto;
+}
+
+.cursor-blink {
+	display: inline-block;
+	width: 0.62em;
+	animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+	to {
+		opacity: 0;
+	}
+}
+
+.glitch-title {
+	position: relative;
+}
+
+.glitch-title::before,
+.glitch-title::after {
+	content: attr(data-text);
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.glitch-title::before {
+	color: #53f7c5;
+	transform: translate(1px, 0);
+}
+
+.glitch-title::after {
+	color: #59a3ff;
+	transform: translate(-1px, 0);
+}
+
+.group:hover .glitch-title::before,
+.group:hover .glitch-title::after {
+	opacity: 0.8;
+}
